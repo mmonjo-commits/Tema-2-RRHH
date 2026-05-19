@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 2 · Planificación de los Recursos Humanos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F0E6;--bg-2:#ECE4D3;--ink:#0B1F33;--ink-soft:#2A3B4F;
+  --muted:#6B7B8C;--lime:#C8F751;--lime-deep:#A8D636;--coral:#E8542B;
+  --azure:#2E6FB8;--plum:#3A2E5F;--paper:#FFFCF5;
+  --line:rgba(11,31,51,0.12);--line-strong:rgba(11,31,51,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;overflow-x:hidden;font-feature-settings:"ss01","ss02";
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity:0.06;mix-blend-mode:multiply;
+}
+.display{font-family:'Fraunces',serif;font-weight:500;font-variation-settings:"opsz" 144;line-height:0.92;letter-spacing:-0.025em}
+.mono{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:90vh;padding:3rem 5vw 4rem;display:grid;grid-template-rows:auto 1fr auto;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 90% 20%,rgba(46,111,184,0.20),transparent 50%),
+    radial-gradient(ellipse at 10% 90%,rgba(200,247,81,0.18),transparent 50%),
+    var(--bg);
+}
+.hero-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:5;position:relative;
+}
+.brand{display:flex;align-items:center;gap:0.6rem;font-weight:700;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase}
+.brand-dot{width:12px;height:12px;background:var(--azure);border-radius:50%}
+.tag-pill{
+  border:1px solid var(--ink);padding:0.4rem 0.9rem;border-radius:100px;
+  font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;background:var(--paper);
+}
+.hero-content{display:flex;flex-direction:column;justify-content:center;padding:3rem 0;z-index:5;position:relative}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--azure);margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-eyebrow::before{content:"";width:60px;height:1px;background:var(--azure)}
+.hero-title{font-size:clamp(2.8rem,8.5vw,8rem);margin-bottom:2rem;max-width:1300px}
+.hero-title em{font-style:italic;font-weight:300;color:var(--azure)}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.2rem);max-width:580px;color:var(--ink-soft);margin-bottom:2.5rem}
+.hero-meta{display:flex;gap:3rem;align-items:flex-end;flex-wrap:wrap;border-top:1px solid var(--line-strong);padding-top:1.5rem}
+.meta-block{display:flex;flex-direction:column;gap:0.3rem}
+.meta-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.meta-value{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:400}
+.hero-glyph{
+  position:absolute;right:-2vw;bottom:-8vw;font-family:'Fraunces',serif;
+  font-style:italic;font-weight:200;font-size:38vw;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(46,111,184,0.12);
+  z-index:1;user-select:none;pointer-events:none;
+}
+
+/* ============ LINCOLN QUOTE ============ */
+.quote-section{
+  padding:5rem 5vw;background:var(--ink);color:var(--paper);
+  position:relative;overflow:hidden;
+}
+.quote-section::before{
+  content:"“";position:absolute;font-family:'Fraunces',serif;font-weight:200;
+  font-size:35rem;line-height:0.8;top:-3rem;left:-2rem;
+  color:rgba(200,247,81,0.08);pointer-events:none;letter-spacing:-0.05em;
+}
+.quote-wrap{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.quote-q{
+  font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+  font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.3;
+  color:rgba(245,240,230,0.7);margin-bottom:2rem;letter-spacing:-0.01em;
+}
+.quote-main{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;letter-spacing:-0.025em;
+  margin-bottom:1.5rem;
+}
+.quote-main em{font-style:italic;color:var(--lime);font-weight:400}
+.quote-author{
+  font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+  letter-spacing:0.25em;text-transform:uppercase;color:var(--lime);
+}
+
+/* ============ SECTIONS ============ */
+section.block{padding:5rem 5vw;position:relative}
+.section-head{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:end;margin-bottom:3rem;border-bottom:1px solid var(--line);padding-bottom:1.2rem}
+.section-num{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:4.5rem;line-height:0.9;color:var(--azure)}
+.section-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.6rem,3.2vw,2.6rem);letter-spacing:-0.02em;line-height:1.05}
+.section-kicker{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem}
+p{font-size:1rem;line-height:1.6;color:var(--ink-soft);max-width:65ch}
+.lead{font-size:1.15rem;line-height:1.5;color:var(--ink);max-width:55ch;font-weight:500}
+
+/* ============ DEFINITION CARD ============ */
+.def-card{
+  background:var(--paper);border-left:6px solid var(--lime);
+  border-radius:8px;padding:2.5rem 3rem;margin-top:2rem;
+  box-shadow:0 10px 30px -15px rgba(11,31,51,0.15);
+}
+.def-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--azure);margin-bottom:0.8rem;font-weight:700;
+}
+.def-text{
+  font-family:'Fraunces',serif;font-size:1.3rem;font-weight:400;
+  line-height:1.4;letter-spacing:-0.01em;color:var(--ink);
+}
+.def-text strong{font-weight:600;color:var(--coral)}
+
+/* ============ 3 PREGUNTAS ============ */
+.preg-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;
+}
+.preg-card{
+  background:var(--paper);padding:2rem;border-radius:10px;
+  border:1px solid var(--line);position:relative;
+}
+.preg-num{
+  width:38px;height:38px;background:var(--coral);color:var(--paper);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem;margin-bottom:1rem;
+}
+.preg-card:nth-child(2) .preg-num{background:var(--azure)}
+.preg-card:nth-child(3) .preg-num{background:var(--lime-deep);color:var(--ink)}
+.preg-text{
+  font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;
+  letter-spacing:-0.02em;line-height:1.15;
+}
+
+/* ============ BENEFICIOS ============ */
+.ben-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;
+}
+.ben-bar{
+  background:var(--paper);border-radius:10px;padding:1.5rem 1.3rem;
+  border:1px solid var(--line);text-align:center;
+}
+.ben-arrow{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  font-size:2.4rem;color:var(--coral);line-height:1;margin-bottom:0.5rem;
+}
+.ben-name{
+  font-size:0.88rem;font-weight:600;color:var(--ink-soft);line-height:1.3;
+}
+
+/* ============ DUAL COLUMNS (why not & questions) ============ */
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.dual-card{
+  background:var(--paper);border-radius:12px;padding:2rem;border:1px solid var(--line);
+}
+.dual-card.warn{background:#FFF1E5;border:1px solid #F8B68B}
+.dual-card.go{background:#E8F4F8;border:1px solid #9CC2F0}
+.dual-tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;margin-bottom:0.8rem}
+.dual-card.warn .dual-tag{color:var(--coral)}
+.dual-card.go .dual-tag{color:var(--azure)}
+.dual-title{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;margin-bottom:1rem;letter-spacing:-0.02em;line-height:1.1}
+.dual-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.dual-list li{font-size:0.93rem;line-height:1.4;display:flex;gap:0.6rem;color:var(--ink-soft)}
+.dual-list li::before{content:"·";font-weight:700;color:var(--ink);font-size:1.2rem;line-height:1;margin-top:0.1rem}
+
+/* ============ FINES ============ */
+.fines-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0.9rem;margin-top:2rem;
+}
+.fin-card{
+  background:var(--paper);border-radius:10px;padding:1.5rem 1.3rem;
+  border:1px solid var(--line);position:relative;min-height:160px;
+  display:flex;flex-direction:column;
+}
+.fin-num{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+  font-size:2.2rem;color:var(--coral);line-height:1;margin-bottom:0.6rem;
+}
+.fin-name{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500;letter-spacing:-0.01em;line-height:1.15;margin-bottom:0.4rem}
+.fin-desc{font-size:0.78rem;color:var(--muted);line-height:1.35;margin-top:auto}
+
+/* ============ 4 FASES ============ */
+.fases-flow{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+.fase-block{
+  background:var(--paper);border-radius:12px;border:1px solid var(--line);
+  overflow:hidden;
+}
+.fase-head{
+  display:grid;grid-template-columns:80px 1fr auto;gap:1.5rem;
+  align-items:center;padding:1.5rem 2rem;border-left:5px solid var(--azure);
+}
+.fase-block:nth-child(2) .fase-head{border-left-color:var(--lime-deep)}
+.fase-block:nth-child(3) .fase-head{border-left-color:var(--coral)}
+.fase-block:nth-child(4) .fase-head{border-left-color:var(--plum)}
+.fase-icon{
+  width:60px;height:60px;background:var(--azure);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:500;color:var(--paper);font-size:1.8rem;
+  transform:rotate(-4deg);
+}
+.fase-block:nth-child(2) .fase-icon{background:var(--lime-deep);color:var(--ink)}
+.fase-block:nth-child(3) .fase-icon{background:var(--coral)}
+.fase-block:nth-child(4) .fase-icon{background:var(--plum)}
+.fase-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:0.2rem}
+.fase-name{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;letter-spacing:-0.02em;line-height:1.1}
+.fase-body{padding:0 2rem 2rem 7.5rem;border-top:1px dashed var(--line);padding-top:1.2rem;margin-top:0}
+.fase-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.fase-col h5{
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--azure);margin-bottom:0.6rem;font-weight:700;
+}
+.fase-block:nth-child(2) .fase-col h5{color:var(--lime-deep)}
+.fase-block:nth-child(3) .fase-col h5{color:var(--coral)}
+.fase-block:nth-child(4) .fase-col h5{color:var(--plum)}
+.fase-col ul{list-style:none;display:flex;flex-direction:column;gap:0.35rem}
+.fase-col li{font-size:0.85rem;color:var(--ink-soft);line-height:1.35;padding-left:0.8rem;position:relative}
+.fase-col li::before{content:"–";position:absolute;left:0;color:var(--muted)}
+.fase-mono{background:#FFF8E7;padding:1rem 1.2rem;border-radius:8px;font-family:'Fraunces',serif;font-style:italic;font-size:0.95rem;color:var(--ink);border-left:3px solid var(--coral)}
+
+/* ============ DELPHI WHEEL ============ */
+.delphi-wrap{
+  margin-top:2.5rem;background:var(--ink);color:var(--paper);
+  border-radius:14px;padding:3rem;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.delphi-wrap::before{
+  content:"DELPHI";position:absolute;font-family:'Fraunces',serif;font-style:italic;
+  font-weight:200;font-size:18rem;line-height:1;right:-2rem;bottom:-5rem;
+  color:rgba(200,247,81,0.05);letter-spacing:-0.05em;pointer-events:none;
+}
+.delphi-side h4{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:500;margin-bottom:1rem;letter-spacing:-0.02em;position:relative;z-index:2}
+.delphi-side p{color:rgba(245,240,230,0.7);position:relative;z-index:2}
+.delphi-side .delphi-tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);
+  margin-bottom:0.8rem;font-weight:700;
+}
+.delphi-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;
+  position:relative;z-index:2;
+}
+.delphi-step{
+  background:rgba(245,240,230,0.06);border:1px solid rgba(245,240,230,0.15);
+  border-radius:8px;padding:1.2rem 1rem;backdrop-filter:blur(6px);
+}
+.delphi-step-num{font-family:'Fraunces',serif;font-style:italic;color:var(--lime);font-size:1.3rem;line-height:1;margin-bottom:0.4rem}
+.delphi-step-text{font-size:0.82rem;color:rgba(245,240,230,0.85);line-height:1.3}
+
+/* ============ RUPTURA ============ */
+.rupt-tree{margin-top:2rem;background:var(--paper);border-radius:14px;padding:2.5rem;border:1px solid var(--line)}
+.rupt-top{
+  background:var(--ink);color:var(--paper);border-radius:10px;
+  padding:1.2rem 1.5rem;text-align:center;margin-bottom:0;position:relative;
+}
+.rupt-top h4{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500;letter-spacing:-0.01em}
+.rupt-connect{height:30px;width:2px;background:var(--line-strong);margin:0 auto;position:relative}
+.rupt-branches{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0}
+.rupt-branch{
+  background:var(--bg);border-radius:10px;padding:1.5rem;border:1px solid var(--line);
+  position:relative;
+}
+.rupt-branch::before{
+  content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+  width:2px;height:30px;background:var(--line-strong);
+}
+.rupt-branch.alt{background:#E8F4F8;border-color:#9CC2F0}
+.rupt-branch.vol{background:#FFF8E1;border-color:#F0D78A}
+.rupt-branch.invol{background:#FFE6DC;border-color:#F0A28A}
+.rupt-tag{
+  font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.15em;
+  text-transform:uppercase;font-weight:700;margin-bottom:0.5rem;
+}
+.rupt-branch.alt .rupt-tag{color:var(--azure)}
+.rupt-branch.vol .rupt-tag{color:#A87A00}
+.rupt-branch.invol .rupt-tag{color:var(--coral)}
+.rupt-branch h5{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500;line-height:1.15;margin-bottom:0.6rem}
+.rupt-branch ul{list-style:none;display:flex;flex-direction:column;gap:0.3rem;margin-top:0.5rem}
+.rupt-branch li{font-size:0.82rem;line-height:1.3;color:var(--ink-soft);padding-left:0.8rem;position:relative}
+.rupt-branch li::before{content:"→";position:absolute;left:0;font-size:0.7rem;color:var(--muted)}
+
+/* ============ ALTERNATIVAS ============ */
+.alt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.9rem;margin-top:2rem}
+.alt-card{background:var(--paper);border-radius:10px;padding:1.5rem;border:1px solid var(--line);min-height:220px;display:flex;flex-direction:column}
+.alt-card:nth-child(1){border-top:4px solid var(--azure)}
+.alt-card:nth-child(2){border-top:4px solid var(--lime-deep)}
+.alt-card:nth-child(3){border-top:4px solid var(--coral)}
+.alt-card:nth-child(4){border-top:4px solid var(--plum)}
+.alt-name{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500;letter-spacing:-0.01em;line-height:1.1;margin-bottom:0.9rem}
+.alt-list{list-style:none;display:flex;flex-direction:column;gap:0.4rem;font-size:0.85rem;line-height:1.35;color:var(--ink-soft)}
+.alt-list li{padding-left:0.7rem;position:relative}
+.alt-list li::before{content:"·";position:absolute;left:0;font-weight:700;color:var(--ink)}
+.warn-badge{
+  display:inline-block;background:var(--coral);color:var(--paper);
+  font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.1rem 0.4rem;border-radius:4px;margin-left:0.3rem;font-weight:700;
+}
+
+/* ============ FOOTER ============ */
+.footer{padding:4rem 5vw 3rem;background:var(--ink);color:var(--paper);text-align:center;position:relative;overflow:hidden}
+.footer::before{
+  content:"TEMA 2";position:absolute;font-family:'Fraunces',serif;font-style:italic;font-weight:200;
+  font-size:18rem;line-height:1;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:rgba(245,240,230,0.04);letter-spacing:-0.05em;pointer-events:none;white-space:nowrap;
+}
+.footer-content{position:relative;z-index:2}
+.footer h3{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:400;letter-spacing:-0.02em;margin-bottom:0.8rem}
+.footer p{color:rgba(245,240,230,0.6);max-width:500px;margin:0 auto}
+.footer-mark{margin-top:2rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime)}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{animation:fadeUp 0.7s ease both}
+.hero-title{animation:fadeUp 0.9s 0.1s ease both}
+.hero-sub{animation:fadeUp 0.9s 0.3s ease both}
+.hero-meta{animation:fadeUp 0.9s 0.5s ease both}
+.reveal{opacity:0;transform:translateY(35px);transition:all 0.8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .preg-grid,.ben-grid,.fines-grid,.dual-grid,.alt-grid,.rupt-branches,.delphi-wrap,.delphi-steps,.fase-cols{grid-template-columns:1fr}
+  .fase-head{grid-template-columns:50px 1fr;gap:1rem;padding:1.2rem 1.3rem}
+  .fase-icon{width:48px;height:48px;font-size:1.4rem}
+  .fase-body{padding:1rem 1.3rem 1.5rem}
+  .delphi-wrap{padding:2rem}
+  .hero-glyph{font-size:55vw}
+  .rupt-branch::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-nav">
+    <div class="brand"><div class="brand-dot"></div><span>Dirección de RR. HH.</span></div>
+    <div class="tag-pill">Tema 02 · de 07</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Planificación de necesidades · 2025-2026</div>
+    <h1 class="display hero-title">La <em>planificación</em><br>de los RR. HH.</h1>
+    <p class="hero-sub">Anticipar las necesidades futuras de personal —en cantidad, calidad y momento— para que la estrategia de la empresa pueda cumplirse sin sobresaltos.</p>
+    <div class="hero-meta">
+      <div class="meta-block"><span class="meta-label">Tema</span><span class="meta-value">02</span></div>
+      <div class="meta-block"><span class="meta-label">Bloques</span><span class="meta-value">5 secciones</span></div>
+      <div class="meta-block"><span class="meta-label">Fases del proceso</span><span class="meta-value">4 fases</span></div>
+    </div>
+  </div>
+  <div class="hero-glyph">P2</div>
+</section>
+
+
+<!-- ============ LINCOLN QUOTE ============ -->
+<section class="quote-section">
+  <div class="quote-wrap">
+    <p class="quote-q">Si tienes un hacha y debes talar un árbol en 6 horas, ¿qué harías?</p>
+    <h2 class="quote-main">«Dame 6 horas para talar un árbol e invertiré <em>4 afilando el hacha</em>».</h2>
+    <div class="quote-author">A. Lincoln · Sobre planificar antes de actuar</div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 1: QUÉ ES + 3 PREGUNTAS ============ -->
+<section class="block">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div>
+      <span class="section-kicker">Punto de partida</span>
+      <h2 class="section-title">Qué es la planificación de RR. HH.</h2>
+    </div>
+  </div>
+
+  <div class="def-card reveal">
+    <div class="def-label">Definición</div>
+    <p class="def-text">Proceso que determina las <strong>necesidades y disponibilidades</strong> de personal, para un horizonte determinado, con el fin de alcanzar los objetivos de la empresa.</p>
+  </div>
+
+  <p class="lead" style="margin-top:3rem">Tres preguntas que toda planificación debe poder responder:</p>
+  <div class="preg-grid reveal">
+    <div class="preg-card">
+      <div class="preg-num">1</div>
+      <div class="preg-text">¿Tengo personal suficiente?</div>
+    </div>
+    <div class="preg-card">
+      <div class="preg-num">2</div>
+      <div class="preg-text">¿Está disponible?</div>
+    </div>
+    <div class="preg-card">
+      <div class="preg-num">3</div>
+      <div class="preg-text">¿Es el personal adecuado?</div>
+    </div>
+  </div>
+
+  <!-- Beneficios -->
+  <p class="lead" style="margin-top:3rem">Beneficios cuantificables: <em style="font-family:'Fraunces',serif;font-weight:300;color:var(--coral)">una buena planificación reduce</em></p>
+  <div class="ben-grid reveal">
+    <div class="ben-bar"><div class="ben-arrow">↘</div><div class="ben-name">Gastos de personal</div></div>
+    <div class="ben-bar"><div class="ben-arrow">↘</div><div class="ben-name">Gastos de selección</div></div>
+    <div class="ben-bar"><div class="ben-arrow">↘</div><div class="ben-name">Nueva formación</div></div>
+    <div class="ben-bar"><div class="ben-arrow">↘</div><div class="ben-name">Baja productividad</div></div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 2: POR QUÉ NO + FINES ============ -->
+<section class="block" style="background:var(--bg-2)">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div>
+      <span class="section-kicker">Importancia</span>
+      <h2 class="section-title">Por qué algunas no lo hacen — y por qué deberían.</h2>
+    </div>
+  </div>
+
+  <div class="dual-grid reveal">
+    <div class="dual-card warn">
+      <div class="dual-tag">⚠ Por qué NO lo hacen</div>
+      <h3 class="dual-title">Frenos habituales</h3>
+      <ul class="dual-list">
+        <li>Dificultad para medir el impacto de la planificación</li>
+        <li>Inexistencia de la función de RR. HH. en la empresa</li>
+        <li>Poco conocimiento técnico en RR. HH.</li>
+        <li>Mayor atención al corto plazo: «RR. HH. no da dinero directamente»</li>
+      </ul>
+    </div>
+    <div class="dual-card go">
+      <div class="dual-tag">✓ Preguntas para planificar</div>
+      <h3 class="dual-title">Las que sí lo hacen se preguntan</h3>
+      <ul class="dual-list">
+        <li>¿Somos eficaces seleccionando?</li>
+        <li>¿Puede mi equipo asumir los cambios tecnológicos?</li>
+        <li>¿Facilito el desarrollo del talento?</li>
+        <li>¿Sé cómo va a evolucionar mi equipo?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Fines -->
+  <p class="lead" style="margin-top:4rem">Cinco fines clave de planificar bien:</p>
+  <div class="fines-grid reveal">
+    <div class="fin-card">
+      <div class="fin-num">01</div>
+      <div class="fin-name">Reducción de costes</div>
+      <div class="fin-desc">Visión panorámica del Comité y ajuste de desequilibrios.</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">02</div>
+      <div class="fin-name">Base del empleado</div>
+      <div class="fin-desc">Evolución del trabajador. Desarrollo de carrera.</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">03</div>
+      <div class="fin-name">Mejor procedimentación</div>
+      <div class="fin-desc">Procesos más ordenados y replicables.</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">04</div>
+      <div class="fin-name">Sirve como KPI</div>
+      <div class="fin-desc">Indicador de eficiencia del departamento.</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">05</div>
+      <div class="fin-name">Valor añadido</div>
+      <div class="fin-desc">RR. HH. como inversión, no como coste. Impulsor del cambio.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 3: 4 FASES ============ -->
+<section class="block">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div>
+      <span class="section-kicker">El proceso completo</span>
+      <h2 class="section-title">Las cuatro fases de la planificación.</h2>
+    </div>
+  </div>
+
+  <div class="fases-flow reveal">
+    <!-- FASE 1 -->
+    <div class="fase-block">
+      <div class="fase-head">
+        <div class="fase-icon">1</div>
+        <div>
+          <div class="fase-label">Primera fase</div>
+          <div class="fase-name">Previsión de la oferta y la demanda</div>
+        </div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-cols">
+          <div class="fase-col">
+            <h5>Inventario actual</h5>
+            <ul>
+              <li>Fuerza laboral existente</li>
+              <li>Composición del mercado laboral: población activa, economía</li>
+            </ul>
+          </div>
+          <div class="fase-col">
+            <h5>Previsión de demanda</h5>
+            <ul>
+              <li>¿Cuántos empleados voy a necesitar?</li>
+              <li>Difícil a largo plazo</li>
+              <li>Técnicas: estimaciones del Comité, análisis estadísticos, método Delphi</li>
+            </ul>
+          </div>
+          <div class="fase-col">
+            <h5>Previsión de oferta</h5>
+            <ul>
+              <li><strong>Externa:</strong> conocimiento del mercado y competencia</li>
+              <li><strong>Interna:</strong> ¿puedo desarrollar talento ya existente?</li>
+            </ul>
+          </div>
+          <div class="fase-col">
+            <h5>¡¡Monetizar!!</h5>
+            <ul>
+              <li>Todas las previsiones deben expresarse también en factor económico</li>
+              <li>Traducir a presupuesto</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="fase-block">
+      <div class="fase-head">
+        <div class="fase-icon">2</div>
+        <div>
+          <div class="fase-label">Segunda fase</div>
+          <div class="fase-name">Objetivos de los RR. HH.</div>
+        </div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-mono">Con la Fase 1 cerrada (ajustes entre oferta y demanda), se <strong>definen los objetivos de los trabajadores</strong> en coherencia con los objetivos de la empresa.</div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="fase-block">
+      <div class="fase-head">
+        <div class="fase-icon">3</div>
+        <div>
+          <div class="fase-label">Tercera fase</div>
+          <div class="fase-name">Programación: el plan de acción</div>
+        </div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-cols" style="grid-template-columns:1fr 1fr">
+          <div class="fase-col" style="background:#E8F4F8;padding:1.3rem;border-radius:8px">
+            <h5 style="color:var(--azure)">↑ Si la demanda > oferta</h5>
+            <ul><li><strong>Aumenta plantilla</strong>: reclutamiento, contratación, formación.</li></ul>
+          </div>
+          <div class="fase-col" style="background:#FFE6DC;padding:1.3rem;border-radius:8px">
+            <h5 style="color:var(--coral)">↓ Si la oferta > demanda</h5>
+            <ul><li><strong>Reduce plantilla</strong>: alternativas al despido o ruptura laboral.</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="fase-block">
+      <div class="fase-head">
+        <div class="fase-icon">4</div>
+        <div>
+          <div class="fase-label">Cuarta fase</div>
+          <div class="fase-name">Implantación, evaluación y seguimiento</div>
+        </div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-cols">
+          <div class="fase-col"><h5>Control 01</h5><ul><li>Personal vs. planificación</li></ul></div>
+          <div class="fase-col"><h5>Control 02</h5><ul><li>Objetivos vs. éxito</li></ul></div>
+          <div class="fase-col"><h5>Control 03</h5><ul><li>Coste real vs. presupuesto</li></ul></div>
+          <div class="fase-col"><h5>Control 04</h5><ul><li>Coste vs. beneficio</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Método Delphi -->
+  <div class="delphi-wrap reveal">
+    <div class="delphi-side">
+      <div class="delphi-tag">Técnica destacada · Fase 01</div>
+      <h4>Método Delphi</h4>
+      <p>Técnica de previsión por consenso de expertos. Iterativa: se repite hasta que las opiniones convergen.</p>
+    </div>
+    <div class="delphi-steps">
+      <div class="delphi-step"><div class="delphi-step-num">01</div><div class="delphi-step-text">Definir el tema</div></div>
+      <div class="delphi-step"><div class="delphi-step-num">02</div><div class="delphi-step-text">Elaborar cuestionario</div></div>
+      <div class="delphi-step"><div class="delphi-step-num">03</div><div class="delphi-step-text">Definir panel de expertos</div></div>
+      <div class="delphi-step"><div class="delphi-step-num">04</div><div class="delphi-step-text">Distribuir cuestionario</div></div>
+      <div class="delphi-step"><div class="delphi-step-num">05</div><div class="delphi-step-text">Analizar resultados</div></div>
+      <div class="delphi-step"><div class="delphi-step-num">06</div><div class="delphi-step-text">Comenzar de nuevo</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 4: RUPTURA LABORAL ============ -->
+<section class="block" style="background:var(--bg-2)">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div>
+      <span class="section-kicker">Cuando hay que reducir</span>
+      <h2 class="section-title">Estrategias de desvinculación.</h2>
+    </div>
+  </div>
+  <p class="lead">Tres motivos posibles: desajuste de dimensión, decisión unilateral de la empresa o voluntad del trabajador. Todos generan <strong style="color:var(--coral)">costes importantes</strong>: reclutamiento, selección, formación e indemnizaciones.</p>
+
+  <div class="rupt-tree reveal">
+    <div class="rupt-top"><h4>Necesidad de reducir costes laborales</h4></div>
+    <div class="rupt-connect"></div>
+    <div class="rupt-branches">
+      <div class="rupt-branch alt">
+        <div class="rupt-tag">→ Vía A</div>
+        <h5>Alternativas al despido</h5>
+        <ul><li>Antes de romper, ajustar.</li></ul>
+      </div>
+      <div class="rupt-branch vol">
+        <div class="rupt-tag">→ Vía B</div>
+        <h5>Ruptura voluntaria</h5>
+        <ul>
+          <li>Jubilación anticipada</li>
+          <li>Reducciones voluntarias</li>
+          <li>Recolocación</li>
+        </ul>
+      </div>
+      <div class="rupt-branch invol">
+        <div class="rupt-tag">→ Vía C</div>
+        <h5>Ruptura involuntaria</h5>
+        <ul>
+          <li>Despido</li>
+          <li>Recolocación posterior</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alternativas detalle -->
+  <p class="lead" style="margin-top:3rem">Cuatro tipos de alternativas al despido:</p>
+  <div class="alt-grid reveal">
+    <div class="alt-card">
+      <h4 class="alt-name">Políticas de empleo</h4>
+      <ul class="alt-list">
+        <li>Reducción natural de plantilla</li>
+        <li>Congelación de contratación</li>
+        <li>Personal a tiempo parcial</li>
+        <li>Reducción horas <span class="warn-badge">Warn</span></li>
+      </ul>
+    </div>
+    <div class="alt-card">
+      <h4 class="alt-name">Cambios en diseño del puesto</h4>
+      <ul class="alt-list">
+        <li>Transferencias y recolocaciones</li>
+        <li>Reparto del puesto de trabajo</li>
+        <li>Horas complementarias</li>
+        <li>Descenso de categoría <span class="warn-badge">Warn</span></li>
+      </ul>
+    </div>
+    <div class="alt-card">
+      <h4 class="alt-name">Políticas retributivas</h4>
+      <ul class="alt-list">
+        <li>Congelación salarial</li>
+        <li>Recortes salariales <span class="warn-badge">Warn</span></li>
+        <li>Retribución variable</li>
+      </ul>
+    </div>
+    <div class="alt-card">
+      <h4 class="alt-name">Formación</h4>
+      <ul class="alt-list">
+        <li>Upskilling y Reskilling</li>
+        <li>Innovación y creatividad</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-content">
+    <h3 class="display">Fin del Tema 02.</h3>
+    <p>Planificar antes de actuar: afilar el hacha. En el próximo tema entraremos en la gestión de la estructura y el flujo de trabajo.</p>
+    <div class="footer-mark">Dirección de Recursos Humanos</div>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
